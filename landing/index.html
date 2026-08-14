@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThreatVision - Cognitive Threat Intelligence & Malware Analysis Matrix</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="ThreatVision is a web-based cognitive threat intelligence and malware analysis platform. Scan files, calculate threat scores, and secure files with a sandbox quarantine system.">
+    <meta name="keywords" content="malware scanner, web threat intelligence, file analysis, SHA256 hashing, file quarantine, cyber security HUD dashboard">
+    <meta name="author" content="ThreatVision Team">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cyber Background Mesh -->
+    <div class="grid-overlay"></div>
+
+    <!-- Hidden File Input for Scanner -->
+    <input type="file" id="fileInput" style="display: none;">
+
+    <!-- ==========================================
+         STATE 1: SPLASH SCREEN (BOOT LOAD SEQUENCE)
+         ========================================== -->
+    <div id="splashScreen" class="app-state active">
+        <div class="splash-card">
+            <!-- Neon Corner Ticks -->
+            <div class="corner top-left"></div>
+            <div class="corner top-right"></div>
+            <div class="corner bottom-left"></div>
+            <div class="corner bottom-right"></div>
+
+            <h1 class="splash-title">🛡 ThreatVision</h1>
+            <p class="splash-subtitle">COGNITIVE THREAT INTELLIGENCE & MALWARE ANALYSIS MATRIX</p>
+            
+            <div class="splash-grid">
+                <!-- Left Console Logs -->
+                <div class="splash-console-panel">
+                    <div class="panel-bar">● SYSTEM BOOT DIAGNOSTICS & DECRYPTION</div>
+                    <div class="console-text" id="splashLogs">
+                        [ OK ] STAGE 1: Boot Sector verification positive.<br>
+                        [ OK ] KERNEL: Cognitive engine mapping complete.<br>
+                    </div>
+                </div>
+                <!-- Right Sonar Radar -->
+                <div class="splash-radar-panel">
+                    <div class="panel-bar">● ROTATIONAL SONAR WAVE SCANNER</div>
+                    <canvas id="splashRadarCanvas" width="280" height="200"></canvas>
+                    <div class="splash-telemetry" id="splashTelemetry">MEM_PTR: INITIALIZING...</div>
+                </div>
+            </div>
+
+            <!-- Bottom Progress Indicators -->
+            <div class="splash-progress-wrapper">
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="splashProgressBar"></div>
+                </div>
+                <div class="progress-labels">
+                    <span id="splashProgressStatus">INITIALIZING SYSTEM DEPLOYMENT...</span>
+                    <span id="splashProgressPercent">0%</span>
+                </div>
+            </div>
+
+            <div class="splash-indicator" id="splashGlowText">● SYSTEM BOOT INITIALIZED</div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         STATE 2: AUTHENTICATION SCREEN (LOGIN/REGISTER)
+         ========================================== -->
+    <div id="authScreen" class="app-state">
+        <div class="auth-card">
+            <!-- Neon Corner Ticks -->
+            <div class="corner top-left"></div>
+            <div class="corner top-right"></div>
+            <div class="corner bottom-left"></div>
+            <div class="corner bottom-right"></div>
+
+            <h2 class="auth-title">Threat Vision</h2>
+            <div class="auth-status" id="authSystemStatus">● SYSTEM ONLINE</div>
+            <p class="auth-subtitle">Threat Detection • Malware Analysis • Secure Authentication</p>
+
+            <!-- Animated Scanner Indicator -->
+            <div class="biometric-scanner">
+                <div class="scanner-circle"></div>
+                <div class="scanner-laser"></div>
+                <span class="scanner-lock">🔒</span>
+            </div>
+
+            <h3 class="panel-title">COGNITIVE AUTHENTICATION PANEL</h3>
+
+            <!-- Auth Input Form -->
+            <form id="authForm" onsubmit="event.preventDefault();">
+                <div class="input-group">
+                    <label for="username">USERNAME</label>
+                    <input type="text" id="username" autocomplete="off" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">PASSWORD</label>
+                    <input type="password" id="password" required>
+                </div>
+                
+                <div class="auth-actions">
+                    <button type="button" class="btn btn-auth-secondary" id="btnRegister">Register</button>
+                    <button type="submit" class="btn btn-auth-primary" id="btnLogin">Log In</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         STATE 3: DASHBOARD SCREEN (OPERATOR CONSOLE)
+         ========================================== -->
+    <div id="dashboardScreen" class="app-state">
+        
+        <!-- Header -->
+        <header class="db-header">
+            <div class="db-brand">
+                <span class="db-brand-icon">🛡</span>
+                <span class="db-brand-title">ThreatVision</span>
+                <span class="db-brand-sub">// THREAT SCANNER</span>
+            </div>
+            <div class="db-telemetry">
+                <span class="operator-badge" id="operatorBadge">OPERATOR: SECURITYOFFICER</span>
+                <span class="db-clock" id="dbClock">12:00:00 PM</span>
+                <span class="db-status" id="dbSystemStatus">● SYSTEM SECURE & ONLINE</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Workspace -->
+        <div class="db-workspace">
+            
+            <!-- Left Navigation Sidebar -->
+            <aside class="db-sidebar">
+                <h4 class="sidebar-title">CONTROL MODULES</h4>
+                <nav class="sidebar-nav">
+                    <button class="nav-btn cyber-emerald active" id="navUpload">
+                        <span class="icon">📂</span> Upload Target
+                    </button>
+                    <button class="nav-btn cyber-cyan" id="navAnalyze">
+                        <span class="icon">🔍</span> Analyze File
+                    </button>
+                    <button class="nav-btn cyber-gold" id="navReport">
+                        <span class="icon">📄</span> Export Report
+                    </button>
+                    <button class="nav-btn cyber-purple" id="navStats">
+                        <span class="icon">📊</span> Threat Metrics
+                    </button>
+                    <button class="nav-btn cyber-blue" id="navLogs">
+                        <span class="icon">📜</span> System Logs
+                    </button>
+                    <button class="nav-btn cyber-rose" id="navQuarantine">
+                        <span class="icon">🛡</span> Quarantine Vault
+                    </button>
+                    <button class="nav-btn logout-btn" id="navLogout">
+                        <span class="icon">🚪</span> Sign Out
+                    </button>
+                </nav>
+
+                <!-- Sidebar Oscilloscope Feed -->
+                <div class="sidebar-osc">
+                    <div class="osc-label">DUAL-TRACE FREQ FEED</div>
+                    <canvas id="oscCanvas" width="228" height="90"></canvas>
+                </div>
+            </aside>
+
+            <!-- Right Visual Display Panels -->
+            <main class="db-main">
+                
+                <!-- TOP METRICS CARDS -->
+                <div class="metrics-grid">
+                    
+                    <!-- Card 1: Active Radar Monitor -->
+                    <div class="metric-card panel-glow-cyan">
+                        <div class="corner-ticks"></div>
+                        <h5>ACTIVE RADAR MONITOR</h5>
+                        <div class="metric-body radar-card-body">
+                            <canvas id="dbRadarCanvas" width="70" height="50"></canvas>
+                            <span class="radar-scan-status">SCAN ACTIVE</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Safe/Low Count -->
+                    <div class="metric-card panel-glow-emerald" id="cardLow">
+                        <div class="corner-ticks"></div>
+                        <h5>SAFE / LOW THREATS</h5>
+                        <div class="metric-body flex-body">
+                            <div class="gauge-ring">
+                                <svg width="40" height="40">
+                                    <circle class="gauge-bg" cx="20" cy="20" r="16"></circle>
+                                    <circle class="gauge-fill fill-emerald" id="gaugeLow" cx="20" cy="20" r="16" stroke-dasharray="100" stroke-dashoffset="100"></circle>
+                                </svg>
+                            </div>
+                            <div class="metric-stats">
+                                <span class="metric-count text-emerald" id="countLow">00</span>
+                                <span class="metric-unit">FILES</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Suspicious/Medium Count -->
+                    <div class="metric-card panel-glow-gold" id="cardMed">
+                        <div class="corner-ticks"></div>
+                        <h5>SUSPICIOUS / MEDIUM</h5>
+                        <div class="metric-body flex-body">
+                            <div class="gauge-ring">
+                                <svg width="40" height="40">
+                                    <circle class="gauge-bg" cx="20" cy="20" r="16"></circle>
+                                    <circle class="gauge-fill fill-gold" id="gaugeMed" cx="20" cy="20" r="16" stroke-dasharray="100" stroke-dashoffset="100"></circle>
+                                </svg>
+                            </div>
+                            <div class="metric-stats">
+                                <span class="metric-count text-gold" id="countMed">00</span>
+                                <span class="metric-unit">FILES</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Critical/High Count -->
+                    <div class="metric-card panel-glow-rose" id="cardHigh">
+                        <div class="corner-ticks"></div>
+                        <h5>CRITICAL / HIGH</h5>
+                        <div class="metric-body flex-body">
+                            <div class="gauge-ring">
+                                <svg width="40" height="40">
+                                    <circle class="gauge-bg" cx="20" cy="20" r="16"></circle>
+                                    <circle class="gauge-fill fill-rose" id="gaugeHigh" cx="20" cy="20" r="16" stroke-dasharray="100" stroke-dashoffset="100"></circle>
+                                </svg>
+                            </div>
+                            <div class="metric-stats">
+                                <span class="metric-count text-rose" id="countHigh">00</span>
+                                <span class="metric-unit">FILES</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAIN WORKSPACE SECTION (VIEWS CONTAINER) -->
+                <div class="workspace-viewport">
+                    
+                    <!-- VIEW A: CONSOLE SCREEN (Default Scanner Screen) -->
+                    <div id="viewConsole" class="viewport-view active">
+                        <div class="viewport-card">
+                            <div class="viewport-card-header">● SYSTEM DIAGNOSTIC CONSOLE</div>
+                            
+                            <!-- Diagnostic Text box -->
+                            <div class="console-box" id="resultConsoleBox">
+                                <span class="terminal-cyan">&gt;&gt;&gt; ThreatVision Core Initialized...</span><br>
+                                <span class="terminal-muted">&gt;&gt;&gt; Operator profile authenticated.</span><br>
+                                <span class="terminal-muted">&gt;&gt;&gt; Ready for target scan. Use modules on the left panel to upload files.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VIEW B: QUARANTINE VAULT -->
+                    <div id="viewQuarantine" class="viewport-view">
+                        <div class="viewport-card">
+                            <div class="viewport-card-header">● ISOLATED PAYLOAD SANDBOX VAULT</div>
+                            <div class="quarantine-box">
+                                <table class="cyber-table">
+                                    <thead>
+                                        <tr>
+                                            <th>TIMESTAMP</th>
+                                            <th>ISOLATED FILE NAME</th>
+                                            <th>SANDBOX TOKEN PATH</th>
+                                            <th>ACTIONS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="quarantineTableBody">
+                                        <!-- Populated dynamically -->
+                                    </tbody>
+                                </table>
+                                <div class="empty-state" id="quarantineEmptyState">VAULT IS EMPTY. NO ACTIVE MALICIOUS PAYLOADS ISOLATED.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VIEW C: SYSTEM LOGS -->
+                    <div id="viewLogs" class="viewport-view">
+                        <div class="viewport-card">
+                            <div class="viewport-card-header">● HISTORICAL SECURITY ACTIVITY LOGS</div>
+                            <div class="logs-box">
+                                <table class="cyber-table">
+                                    <thead>
+                                        <tr>
+                                            <th>TIMESTAMP</th>
+                                            <th>OPERATOR</th>
+                                            <th>EVENT SUMMARY</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="logsTableBody">
+                                        <!-- Populated dynamically -->
+                                    </tbody>
+                                </table>
+                                <div class="empty-state" id="logsEmptyState">NO HISTORICAL ACTIVITY LOGS FOUND.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VIEW D: THREAT METRICS -->
+                    <div id="viewStats" class="viewport-view">
+                        <div class="viewport-card">
+                            <div class="viewport-card-header">● THREAT METRICS DISTRIBUTION // REAL-TIME FEED</div>
+                            
+                            <div class="stats-container">
+                                <!-- Matplotlib alternative: Dynamic HTML CSS Chart -->
+                                <div class="chart-wrapper">
+                                    <div class="bar-chart">
+                                        <div class="bar-col">
+                                            <div class="bar-fill bar-low" id="barLow" style="height: 0%;">
+                                                <span class="bar-value" id="barValLow">[ 00 ]</span>
+                                            </div>
+                                            <span class="bar-label">SAFE / LOW</span>
+                                        </div>
+                                        <div class="bar-col">
+                                            <div class="bar-fill bar-medium" id="barMed" style="height: 0%;">
+                                                <span class="bar-value" id="barValMed">[ 00 ]</span>
+                                            </div>
+                                            <span class="bar-label">SUSPICIOUS / MEDIUM</span>
+                                        </div>
+                                        <div class="bar-col">
+                                            <div class="bar-fill bar-high" id="barHigh" style="height: 0%;">
+                                                <span class="bar-value" id="barValHigh">[ 00 ]</span>
+                                            </div>
+                                            <span class="bar-label">CRITICAL / HIGH</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="stats-summary-card">
+                                    <h4>SCAN DIAGNOSTICS SUMMARY</h4>
+                                    <div class="summary-item">
+                                        <span>TOTAL SHARED USERS</span>
+                                        <span id="summaryUsers" class="terminal-cyan">0</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>TOTAL SESSIONS RECORDED</span>
+                                        <span id="summarySessions" class="terminal-cyan">0</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>CRITICAL INCIDENTS SEVERITY</span>
+                                        <span id="summaryCritical" class="terminal-rose">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM STATUS BAR -->
+                <footer class="db-footer">
+                    <span class="status-indicator" id="dbFooterStatus">STATUS: Ready for scanner initialization...</span>
+                    <span class="target-indicator" id="dbFooterTarget">TARGET: NONE</span>
+                </footer>
+
+            </main>
+        </div>
+
+    </div>
+
+    <!-- Script file -->
+    <script src="script.js"></script>
+</body>
+</html>
